@@ -17,6 +17,24 @@ namespace WpfServer
 
             await Clients.Caller.SendAsync("ReceiveResponse", responseText, successStatus);
         }
+
+        // Inside MyHub.cs
+        public async Task FetchData()
+        {
+            // Log it on the server UI
+            ServerEvents.RaiseMessageReceived("Client requested JSON data (no input provided).");
+
+            // Create a simple object to send as JSON
+            var dataObject = new
+            {
+                Time = DateTime.Now.ToString("HH:mm:ss"),
+                Message = "Here is your requested data",
+                SystemStatus = "Healthy"
+            };
+
+            // Note: SignalR automatically converts C# objects to JSON strings!
+            await Clients.Caller.SendAsync("ReceiveDataOnly", dataObject);
+        }
     }
 
     // Simple static class to bridge the Hub and the WPF Window

@@ -27,6 +27,15 @@ public partial class MainWindow : Window
             });
         });
 
+        _connection.On<object>("ReceiveDataOnly", (data) =>
+        {
+            Dispatcher.Invoke(() =>
+            {
+                // 'data' comes in as a JsonElement/Object
+                ResponseLabel.Text = "Received Data: " + data.ToString();
+            });
+        });
+
         StartConnection();
     }
 
@@ -41,6 +50,14 @@ public partial class MainWindow : Window
         if (_connection.State == HubConnectionState.Connected)
         {
             await _connection.InvokeAsync("SendRequest", InputTextBox.Text);
+        }
+    }
+    private async void Fetch_Click(object sender, RoutedEventArgs e)
+    {
+        if (_connection.State == HubConnectionState.Connected)
+        {
+            // Calling the method with NO parameters
+            await _connection.InvokeAsync("FetchData");
         }
     }
 }

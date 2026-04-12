@@ -9,6 +9,7 @@ Title="SignalR Client" Height="300" Width="400">
     <StackPanel Margin="20">
         <TextBox x:Name="InputTextBox" Margin="0,0,0,10" Padding="5" ToolTip="Enter text to send"/>
         <Button Content="Send to Server" Click="SendButton_Click" Height="30"/>
+        <Button Content="Fetch JSON (No Data)" Click="Fetch_Click" Margin="0,10" Background="LightGray"/>
 
         <Separator Margin="0,20"/>
 
