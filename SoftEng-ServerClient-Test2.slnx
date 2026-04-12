@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="WpfClient/WpfClient.csproj" />
+  <Project Path="WpfServer/WpfServer..csproj" />
+</Solution>
