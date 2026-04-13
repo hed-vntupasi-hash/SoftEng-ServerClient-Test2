@@ -7,4 +7,11 @@
 		<UseWPF>true</UseWPF>
 	</PropertyGroup>
 
+	<ItemGroup>
+	  <PackageReference Include="BCrypt.Net-Next" Version="4.1.0" />
+	  <PackageReference Include="MySql.Data" Version="9.6.0" />
+	  <PackageReference Include="ZXing.Net" Version="0.16.11" />
+	  <PackageReference Include="ZXing.Net.Mobile" Version="2.4.1" />
+	</ItemGroup>
+
 </Project>

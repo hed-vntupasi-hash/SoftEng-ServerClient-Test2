@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.SignalR;
+using SimpleAuthSystem;
 using System;
 using System.Threading.Tasks;
+using ZXing.QrCode.Internal;
 
 namespace WpfServer
 {
@@ -12,8 +14,11 @@ namespace WpfServer
             ServerEvents.RaiseMessageReceived(incomingString);
 
             // 2. Send back a string and a boolean as the response
-            string responseText = $"Server received: {incomingString}";
-            bool successStatus = true;
+
+            Tuple<bool, string> ticketStatus = DatabaseManager.TapTicket(incomingString);
+
+            bool successStatus = ticketStatus.Item1;
+            string responseText = ticketStatus.Item2;
 
             await Clients.Caller.SendAsync("ReceiveResponse", responseText, successStatus);
         }
