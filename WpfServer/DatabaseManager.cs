@@ -8,7 +8,6 @@ using System.Diagnostics;
 using System.Windows;
 using System.Windows.Shell;
 using ZXing;
-using static Google.Protobuf.Reflection.SourceCodeInfo.Types;
 
 namespace SimpleAuthSystem
 {
